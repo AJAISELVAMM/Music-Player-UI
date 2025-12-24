@@ -1,0 +1,137 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Floating glow background */
+.bg-shape{
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.6;
+  z-index:-1;
+  animation:float 10s infinite alternate ease-in-out;
+}
+
+.bg-shape.one{background:#ff9800;top:10%;left:5%;}
+.bg-shape.two{background:#00c6ff;bottom:10%;right:10%;}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(40px)}
+}
+
+/* Header */
+.hero{text-align:center;padding:40px 0 20px;}
+.app-title{font-size:42px;}
+.subtitle{color:#ccc;margin-top:6px;}
+
+/* Layout */
+.container{display:flex;justify-content:center;gap:30px;padding:20px;}
+
+/* Cards */
+.player,.queue{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+  transition:.4s;
+}
+
+.player{width:330px;}
+.queue{width:260px;}
+
+.player:hover,.queue:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px rgba(0,0,0,.6);
+}
+
+/* Album art */
+.cover{
+  height:200px;
+  border-radius:14px;
+  background:url('https://i.scdn.co/image/ab67616d0000b273178b05a0b0a21bbfb1852efb') center/cover;
+  margin-bottom:12px;
+  transition:.5s;
+}
+
+.player:hover .cover{transform:scale(1.05) rotate(1deg);}
+
+/* Text */
+.player h2{text-align:center;}
+.player p{font-size:13px;color:#ddd;text-align:center;}
+
+.like{
+  text-align:center;
+  margin:12px 0;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.like:hover{color:#ffb74d;transform:scale(1.05);}
+
+/* Progress */
+.progress{height:6px;background:#333;border-radius:6px;overflow:hidden;}
+.bar{
+  height:100%;
+  width:60%;
+  background:linear-gradient(90deg,#ff9800,#ffc107);
+  animation:progressMove 6s infinite linear;
+}
+
+@keyframes progressMove{
+  from{width:0;}
+  to{width:100%;}
+}
+
+/* Time */
+.time{display:flex;justify-content:space-between;font-size:12px;color:#ccc;margin-top:6px;}
+
+/* Controls */
+.controls{display:flex;justify-content:center;gap:15px;margin-top:15px;}
+
+button{
+  background:#333;color:white;border:none;
+  padding:8px 12px;border-radius:6px;
+  cursor:pointer;transition:.3s;
+}
+
+button:hover{background:#555;transform:scale(1.05);}
+.play{
+  background:#ff9800;
+  box-shadow:0 0 15px rgba(255,152,0,.8);
+}
+
+.play:hover{background:#ffc107;}
+
+/* Queue */
+.queue h3{margin-bottom:12px;}
+
+.song{
+  background:rgba(255,255,255,.1);
+  padding:10px;border-radius:8px;
+  margin-bottom:8px;
+  transition:.3s;cursor:pointer;
+}
+
+.song:hover{background:rgba(255,255,255,.2);transform:translateX(6px);}
+.playing{background:linear-gradient(90deg,#ff9800,#ffc107);color:#000;font-weight:bold;}
+
+/* Mobile */
+@media(max-width:900px){
+  .container{flex-direction:column;align-items:center;}
+  .player,.queue{width:90%;}
+  .app-title{font-size:32px;}
+}
